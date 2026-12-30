@@ -1,64 +1,71 @@
-# BDE MKT Estáticos — Anuncios Estáticos y Carruseles (BigDeal Estate)
+# BDE MKT Estáticos — Guía y Herramientas para Anuncios Estáticos (BigDeal Estate)
 
-Repositorio listo para **copiar y pegar en Claude** (Claude Design / Claude Code), Codex o Antigravity. Está pensado para el equipo de marketing y diseño: **sin tecnicismos**.
-
-> **Cómo cargarlo en 10 segundos:** copia esta liga (`https://github.com/BigDealEstate-tech/bde-mkt-estaticos`), pégala en tu Claude y dile:
->
-> *"Lee este repositorio y sigue las instrucciones de `INSTALAR.md` para dejar listas las skills de anuncios estáticos de BigDeal Estate."*
+> **Nota rápida:** No conozco a detalle tu flujo de trabajo actual, así que esto es lo que te puedo recomendar para mejorar anuncios estáticos en BigDeal Estate. Tómalo como base, quédate con lo que te sirva y adáptalo a tu estilo. **Tu creatividad es el límite.**
 
 ---
 
-## Ejemplos creados con este repositorio
+## Ejemplos de referencia (`4:5` · `1080×1350 px`)
 
-| Hero Foto + Dato (`4:5`) | Split Editorial (`4:5`) |
+| Hero Foto + Dato | Split Editorial |
 | :---: | :---: |
 | ![Ejemplo 1 — Preventa Paraguay](ejemplos/01-hero-preventa-paraguay.png) | ![Ejemplo 2 — Últimas unidades con laguna](ejemplos/02-split-editorial-laguna.png) |
 | Preventa Family & Friends (Paraguay) | Complejo en operación · 2 unidades |
 
-👉 Ver **con qué se hizo cada uno y copiar los prompts exactos** (foto base + diseño) en **[`ejemplos/README.md`](ejemplos/README.md)**.
+👉 Ver **con qué se hizo cada uno y copiar los prompts exactos** (foto base + diseño): **[`ejemplos/README.md`](ejemplos/README.md)**.
 
 ---
 
-## La regla de oro (no confundir foto con diseño)
+## Qué herramientas te recomiendo (y por qué)
 
-Un anuncio estático se compone de **2 partes distintas**:
+En un anuncio estático hay **2 partes distintas**: la **foto** y el **diseño armado** (texto + logo + precio). No existe una sola IA que haga todo perfecto para inmobiliaria de lujo, por eso conviene separar así:
 
-| Parte | Qué es | Herramienta recomendada |
-| :--- | :--- | :--- |
-| **1. La FOTO** | El edificio, interior, alberca, cielo, luz o *staging* | **Render/foto real** + **FLUX Kontext** (luz/cielo/extender a `9:16` sin deformar) o **Magnific Precision Mode** (si viene en baja resolución) |
-| **2. El ANUNCIO** | Esa foto + texto exacto en español + precio/KPI + logo + CTA | **Claude Design** + **Canva Pro (plugin/MCP)** para mover capas a mano si hace falta |
+### 1. Para mejorar la **FOTO** (sin deformar el edificio real)
 
-> **Qué NO necesitas para anuncios estáticos:** Remotion, HyperFrames, herramientas de video ni generadores tipo AdCreative.ai (suelen verse genéricos y bajar la percepción de lujo).
+| Herramienta | Costo aprox. | Por qué te la recomiendo | Casos de uso |
+| :--- | :--- | :--- | :--- |
+| **FLUX Kontext** | `~$0.04 / imagen` | Mantiene intacta la arquitectura real del proyecto (otras IAs te inventan ventanas o cambian la fachada). | Mejorar luz (*golden hour*), cambiar cielo nublado, quitar objetos o personas, y estirar una foto horizontal a `9:16` sin recortar el edificio. |
+| **Magnific (Precision Mode)** | `$14.50–$20 / mes` | Sube la nitidez respetando la foto original. *Evita subir el modo Creative alto.* | Rescatar fotos o renders reales que llegan pequeños, comprimidos o borrosos antes de meterlos al anuncio. |
 
----
+### 2. Para **ARMAR EL ANUNCIO** (texto exacto, logo y cambios rápidos)
 
-## Qué incluye este repositorio
-
-### 3 skills listas en español (`skills/`)
-1. **[`marca-bigdeal-estate`](skills/marca-bigdeal-estate/SKILL.md)** — Colores exactos (`#0B1A30`, `#D4AF5A`, `#F7F5F0`), tipografía, jerarquía limpia y reglas visuales de inmobiliaria de lujo.
-2. **[`layouts-anuncios-y-carruseles`](skills/layouts-anuncios-y-carruseles/SKILL.md)** — Medidas y zonas seguras de Meta Ads (`4:5`, `1:1`, `9:16`), estructura de carruseles y reglas de exportación sin texto cortado.
-3. **[`variaciones-ab-anuncios`](skills/variaciones-ab-anuncios/SKILL.md)** — A partir de una foto o proyecto, saca **3 ángulos distintos** (rentabilidad/números, escasez/preventa y prueba social) listos para probar en Meta.
-
-### 3 prompts listos para copiar y pegar (`prompts/`)
-- [`01-anuncio-estatico-4x5.md`](prompts/01-anuncio-estatico-4x5.md) — Crear un anuncio estático limpio en `4:5` (`1080×1350`).
-- [`02-tres-variantes-ab.md`](prompts/02-tres-variantes-ab.md) — Sacar 3 variantes A/B desde la misma foto del proyecto.
-- [`03-carrusel-y-adaptacion-canva.md`](prompts/03-carrusel-y-adaptacion-canva.md) — Armar un carrusel de 5 slides o adaptar a `4:5`, `1:1` y `9:16` con Canva.
+| Herramienta | Costo aprox. | Por qué te la recomiendo | Casos de uso |
+| :--- | :--- | :--- | :--- |
+| **Claude Design** *(ya lo usas)* | Incluido en Claude Pro (`$17–$20 / mes`) | No inventa texto ni comete faltas en español (tildes, `ñ`, cifras, símbolos `€`/`$`). Respeta colores exactos (`#0B1A30`, `#D4AF5A`, `#F7F5F0`). | Proponer layouts limpios, sacar 3 ángulos A/B desde un solo proyecto y armar borradores rápidos con las reglas de marca. |
+| **Canva Pro + Plugin de Canva en Claude** | `$12–$18 / mes` | Te deja editar a mano en 5 segundos cualquier capa, foto o margen sin tocar código. | Pasar el borrador de Claude a Canva, ajustar al gusto y usar *Magic Resize* para sacar **`4:5`**, **`1:1`** y **`9:16`** rápido. |
 
 ---
 
-## Recomendaciones rápidas para el día a día
+## Qué **NO** te recomiendo usar (para ahorrar tiempo y dinero)
 
-- **Plugin / conector de Canva en Claude:** si ya pagan **Canva Pro**, actívalo. Claude te deja el borrador armado y tú puedes mover cualquier texto, logo o foto a mano en segundos (y usar *Magic Resize* para sacar los 3 formatos).
-- **Si usas IA para retocar la foto del proyecto:**
-  - **FLUX Kontext:** ideal para cielo, luz (*golden hour*), quitar objetos o estirar una foto a vertical `9:16` **sin deformar la arquitectura real**.
-  - **Magnific (Precision Mode):** ideal si una foto real viene borrosa o pequeña. Evita el modo *Creative* alto para no inventar ventanas o balcones.
-- **No uses generadores de imagen para escribir el logo o precios finales:** el texto y el logo siempre se montan encima en Claude Design / Canva / Figma para que queden 100% exactos en español.
+- **AdCreative.ai** (`$39–$249/mes`) — Estética muy genérica de plantilla IA; le quita nivel a una inmobiliaria de lujo.
+- **Midjourney** (`$10–$60/mes`) — Inventa edificios que no existen y arruina texto en español y logos (solo sirve para moodboards abstractos).
+- **Remotion / herramientas de video** — Son para video animado, no para anuncios estáticos.
 
 ---
 
-## Repositorios de referencia (por si quieres explorar más)
-- `anthropics/skills` — Skills oficiales de diseño y marca (`brand-guidelines`, `canvas-design`).
-- `social-media-skills/instagram-carousel-skill` — Carruseles y posts `1080×1350` con Claude Code / Codex / Cursor.
-- **Canva MCP** (oficial) — Para crear y adaptar piezas directamente dentro de Canva.
+## Forma sencilla de trabajar (3 pasos)
 
-> ¿Dudas? Pregúntale directo a tu agente o escríbele a **Aldo**.
+1. **Foto real del proyecto** → si le falta luz, cielo o nitidez, pásala por **FLUX Kontext** o **Magnific Precision**.
+2. **Claude Design** (con este repo cargado) → pídele **3 ideas/ángulos** usando tu foto y tus datos reales.
+3. **Canva Pro** (con el plugin de Canva) → ajústalo a mano si hace falta y exporta **`4:5` (`1080×1350`)**, **`1:1` (`1080×1080`)** y **`9:16` (`1080×1920`)**.
+
+---
+
+## Cómo cargarlo en tu Claude (10 segundos)
+
+Copia esta liga (`https://github.com/BigDealEstate-tech/bde-mkt-estaticos`), pégala en tu Claude y dile:
+
+> *"Lee este repositorio y sigue `INSTALAR.md` para cargar las reglas de anuncios estáticos de BigDeal Estate."*
+
+### Qué trae adentro
+- **`skills/` (reglas fijas, sin datos de proyectos):**
+  - [`marca-bigdeal-estate`](skills/marca-bigdeal-estate/SKILL.md) — Colores, tipografía `Montserrat` y estilo limpio de lujo.
+  - [`layouts-anuncios-y-carruseles`](skills/layouts-anuncios-y-carruseles/SKILL.md) — Medidas y zonas seguras de Meta Ads (`4:5`, `1:1`, `9:16`) y carruseles de 5 slides.
+  - [`variaciones-ab-anuncios`](skills/variaciones-ab-anuncios/SKILL.md) — Para sacar 3 ángulos A/B (números, escasez y comunidad) desde una sola foto.
+- **`prompts/` (listos para copiar y pegar):**
+  - [`01-anuncio-estatico-4x5.md`](prompts/01-anuncio-estatico-4x5.md)
+  - [`02-tres-variantes-ab.md`](prompts/02-tres-variantes-ab.md)
+  - [`03-carrusel-y-adaptacion-canva.md`](prompts/03-carrusel-y-adaptacion-canva.md)
+- **`ejemplos/`:** las 2 muestras visuales con sus prompts exactos.
+
+> Cualquier duda o si quieres probar alguna herramienta en conjunto, escríbeme y lo vemos.
