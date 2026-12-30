@@ -8,6 +8,17 @@ Repositorio listo para **copiar y pegar en Claude** (Claude Design / Claude Code
 
 ---
 
+## Ejemplos creados con este repositorio
+
+| Hero Foto + Dato (`4:5`) | Split Editorial (`4:5`) |
+| :---: | :---: |
+| ![Ejemplo 1 — Preventa Paraguay](ejemplos/01-hero-preventa-paraguay.png) | ![Ejemplo 2 — Últimas unidades con laguna](ejemplos/02-split-editorial-laguna.png) |
+| Preventa Family & Friends (Paraguay) | Complejo en operación · 2 unidades |
+
+👉 Ver **con qué se hizo cada uno y copiar los prompts exactos** (foto base + diseño) en **[`ejemplos/README.md`](ejemplos/README.md)**.
+
+---
+
 ## La regla de oro (no confundir foto con diseño)
 
 Un anuncio estático se compone de **2 partes distintas**:
